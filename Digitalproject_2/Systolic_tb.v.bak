@@ -1,0 +1,93 @@
+`timescale 1ns/1ps
+module tb_systolic;
+    parameter K = 4;                 // inner dimension: 4 for (i), 8 for (ii)
+    parameter W = 8, A = 32;
+
+    reg clk = 0, reset = 1;
+    reg  [4*W-1:0]  a_in, b_in;
+    wire [16*A-1:0] c_flat;
+
+    systolic_array_4x4 #(W, A) dut (.clk(clk), .reset(reset),
+                                    .a_in(a_in), .b_in(b_in), .c_flat(c_flat));
+    always #5 clk = ~clk;
+
+    reg signed [W-1:0] Am [0:3][0:K-1];     // A is 4 x K
+    reg signed [W-1:0] Bm [0:K-1][0:3];     // B is K x 4
+    reg signed [A-1:0] Cexp [0:3][0:3];     // expected product
+    integer i, j, k, t, cycles;
+    reg done;
+
+    // value fed to row r at cycle t: A[r][t-r] if 0 <= t-r < K, else 0
+    function signed [W-1:0] a_val(input integer r, input integer tt);
+        begin
+            if (tt-r >= 0 && tt-r < K) a_val = Am[r][tt-r]; else a_val = 0;
+        end
+    endfunction
+    // value fed to column c at cycle t: B[t-c][c] if 0 <= t-c < K, else 0
+    function signed [W-1:0] b_val(input integer c, input integer tt);
+        begin
+            if (tt-c >= 0 && tt-c < K) b_val = Bm[tt-c][c]; else b_val = 0;
+        end
+    endfunction
+
+    // returns 1 if all 16 outputs equal the expected product
+    function all_match(input dummy);
+        integer p, q;
+        begin
+            all_match = 1;
+            for (p = 0; p < 4; p = p + 1)
+                for (q = 0; q < 4; q = q + 1)
+                    if ($signed(c_flat[(p*4+q)*A +: A]) !== Cexp[p][q])
+                        all_match = 0;
+        end
+    endfunction
+
+    initial begin
+        $dumpfile("systolic.vcd");
+        $dumpvars(0, tb_systolic);
+
+        // fill the matrices with non-zero, mixed-sign values
+        for (i = 0; i < 4; i = i + 1)
+            for (k = 0; k < K; k = k + 1)
+                Am[i][k] = (i*K + k) % 13 - 6 + 7*(k == i);
+        for (k = 0; k < K; k = k + 1)
+            for (j = 0; j < 4; j = j + 1)
+                Bm[k][j] = (k*4 + j) % 11 - 5 + 3*(j == k%4);
+
+        // expected result computed directly
+        for (i = 0; i < 4; i = i + 1)
+            for (j = 0; j < 4; j = j + 1) begin
+                Cexp[i][j] = 0;
+                for (k = 0; k < K; k = k + 1)
+                    Cexp[i][j] = Cexp[i][j] + Am[i][k] * Bm[k][j];
+            end
+
+        a_in = 0; b_in = 0; done = 0; cycles = 0;
+        repeat (2) @(negedge clk);
+        reset = 0;
+
+        // drive one skewed set of inputs per clock cycle
+        for (t = 0; t < K + 12; t = t + 1) begin
+            for (i = 0; i < 4; i = i + 1) begin
+                a_in[i*W +: W] = a_val(i, t);
+                b_in[i*W +: W] = b_val(i, t);
+            end
+            @(posedge clk); #1;              // just after the (t+1)-th edge
+            if (!done && all_match(0)) begin
+                done = 1;
+                cycles = t + 1;
+            end
+        end
+
+        $display("---- K = %0d ----", K);
+        for (i = 0; i < 4; i = i + 1)
+            $display("C row %0d: %0d %0d %0d %0d", i,
+                $signed(c_flat[(i*4+0)*A +: A]), $signed(c_flat[(i*4+1)*A +: A]),
+                $signed(c_flat[(i*4+2)*A +: A]), $signed(c_flat[(i*4+3)*A +: A]));
+        if (done)
+            $display("PASS: correct after %0d cycles (expected K+6 = %0d)", cycles, K+6);
+        else
+            $display("FAIL");
+        $finish;
+    end
+endmodule

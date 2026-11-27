@@ -1,0 +1,54 @@
+`timescale 1ns/1ps
+module tb_pe;
+    parameter W = 8, A = 32;
+    reg clk = 0, reset = 1;
+    reg  signed [W-1:0] ain, bin;
+    wire signed [W-1:0] aout, bout;
+    wire signed [A-1:0] cout;
+
+    PE #(W, A) dut (.clk(clk), .reset(reset), .ain(ain), .bin(bin),
+                    .aout(aout), .bout(bout), .cout(cout));
+
+    always #5 clk = ~clk;               // 10 ns clock period
+
+    // Change inputs on the negedge so they are stable at the posedge
+    task apply(input signed [W-1:0] a, input signed [W-1:0] b);
+        begin
+            @(negedge clk);
+            ain = a;
+            bin = b;
+        end
+    endtask
+
+    initial begin
+        $dumpfile("pe.vcd");
+        $dumpvars(0, tb_pe);
+
+        ain = 0; bin = 0;
+        repeat (2) @(negedge clk);
+        reset = 0;
+
+        apply( 3,   4);    // cout should become 12
+        apply( 2,   5);    // 22
+        apply(-1,   6);    // 16   (negative operand)
+        apply(-7,  -3);    // 37   (negative * negative)
+        apply( 0,   9);    // 37   (zero input, cout unchanged)
+        apply(10,  10);    // 137
+        apply(127, 127);   // extreme positive values
+        apply(-128, 127);  // extreme negative value
+
+        repeat (2) @(negedge clk);
+
+        // Mid-run reset: everything should go back to 0
+        reset = 1;
+        @(negedge clk);
+        reset = 0;
+
+        apply(1, 1);
+        apply(2, 2);
+        apply(3, 3);
+        repeat (3) @(negedge clk);
+
+        $finish;
+    end
+endmodule

@@ -1,0 +1,77 @@
+# Reading C:/intelFPGA_lite/18.1/modelsim_ase/tcl/vsim/pref.tcl
+# do Digitalproject_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -vlog01compat -work work +incdir+C:/Users/Aryan\ Anarkat/Downloads/Digital_project_final/Digitalproject_1 {C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:40:43 on Nov 25,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1" C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe.v 
+# -- Compiling module PE
+# 
+# Top level modules:
+# 	PE
+# End time: 00:40:43 on Nov 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vlog -vlog01compat -work work +incdir+C:/Users/Aryan\ Anarkat/Downloads/Digital_project_final/Digitalproject_1 {C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe_tb.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 00:40:43 on Nov 25,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1" C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe_tb.v 
+# -- Compiling module testbench
+# 
+# Top level modules:
+# 	testbench
+# End time: 00:40:43 on Nov 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs="+acc"  testbench
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs=""+acc"" testbench 
+# Start time: 00:40:43 on Nov 25,2026
+# Loading work.testbench
+# Loading work.PE
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# OK       t=0 ain=0 bin=0 | aout=0 bout=0 cout=0
+# OK       t=10000 ain=0 bin=0 | aout=0 bout=0 cout=0
+# OK       t=20000 ain=0 bin=0 | aout=0 bout=0 cout=0
+# OK       t=30000 ain=0 bin=0 | aout=0 bout=0 cout=0
+# OK       t=40000 ain=3 bin=4 | aout=3 bout=4 cout=12
+# OK       t=50000 ain=2 bin=5 | aout=2 bout=5 cout=22
+# OK       t=60000 ain=-1 bin=6 | aout=-1 bout=6 cout=16
+# OK       t=70000 ain=-7 bin=-3 | aout=-7 bout=-3 cout=37
+# OK       t=80000 ain=0 bin=9 | aout=0 bout=9 cout=37
+# OK       t=90000 ain=10 bin=10 | aout=10 bout=10 cout=137
+# OK       t=100000 ain=127 bin=127 | aout=127 bout=127 cout=16266
+# OK       t=110000 ain=-128 bin=127 | aout=-128 bout=127 cout=10
+# OK       t=120000 ain=0 bin=0 | aout=0 bout=0 cout=10
+# OK       t=130000 ain=0 bin=0 | aout=0 bout=0 cout=10
+# OK       t=140000 ain=0 bin=0 | aout=0 bout=0 cout=10
+# OK       t=150000 ain=5 bin=5 | aout=0 bout=0 cout=0
+# OK       t=160000 ain=0 bin=0 | aout=0 bout=0 cout=0
+# OK       t=170000 ain=4 bin=4 | aout=4 bout=4 cout=16
+# OK       t=180000 ain=-2 bin=3 | aout=-2 bout=3 cout=10
+# OK       t=190000 ain=0 bin=0 | aout=0 bout=0 cout=10
+# OK       t=200000 ain=0 bin=0 | aout=0 bout=0 cout=10
+# OK       t=210000 ain=0 bin=0 | aout=0 bout=0 cout=10
+# ----------------------------------------
+# Checks: 22   Errors: 0
+# PASS: PE matches the specified equations
+# ** Note: $finish    : C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe_tb.v(116)
+#    Time: 210 ns  Iteration: 1  Instance: /testbench
+# 1
+# Break in Module testbench at C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe_tb.v line 116
+# End time: 00:41:49 on Nov 25,2026, Elapsed time: 0:01:06
+# Errors: 0, Warnings: 0

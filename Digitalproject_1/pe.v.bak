@@ -1,0 +1,23 @@
+`timescale 1ns/1ps
+module PE #(parameter W = 8, parameter A = 32)
+(
+    input  wire                clk,
+    input  wire                reset,   // synchronous, active high
+    input  wire signed [W-1:0] ain,
+    input  wire signed [W-1:0] bin,
+    output reg  signed [W-1:0] aout,
+    output reg  signed [W-1:0] bout,
+    output reg  signed [A-1:0] cout
+);
+    always @(posedge clk) begin
+        if (reset) begin
+            aout <= 0;
+            bout <= 0;
+            cout <= 0;
+        end else begin
+            aout <= ain;                // pass A to the right
+            bout <= bin;                // pass B downwards
+            cout <= cout + ain * bin;   // multiply-accumulate
+        end
+    end
+endmodule

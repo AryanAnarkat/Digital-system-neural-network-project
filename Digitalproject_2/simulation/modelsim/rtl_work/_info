@@ -1,0 +1,78 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/simulation/modelsim
+vPE
+!s110 1795579975
+!i10b 1
+!s100 XIl4@81?VV<>;5@gFz8F_2
+I=;inkzUlL0QEL3ZLQdBJa1
+Z1 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1795579840
+8C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe.v
+FC:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe.v
+L0 4
+Z2 OV;L;10.5b;63
+r1
+!s85 0
+31
+!s108 1795579975.000000
+!s107 C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1|C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1/pe.v|
+!i113 1
+Z3 o-vlog01compat -work work
+!s92 -vlog01compat -work work {+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_1}
+Z4 tCvgOpt 0
+n@p@e
+vSystolic
+Z5 !s110 1795579976
+!i10b 1
+!s100 3WYW7EKUYJZeHac10D2?60
+IT=iXWPnVW>>Kdc@DnXWEQ0
+R1
+R0
+w1795578899
+8C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic.v
+FC:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic.v
+L0 6
+R2
+r1
+!s85 0
+31
+Z6 !s108 1795579976.000000
+!s107 C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2|C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic.v|
+!i113 1
+R3
+Z7 !s92 -vlog01compat -work work {+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2}
+R4
+n@systolic
+vtestbench
+R5
+!i10b 1
+!s100 gfb`F<1mKWGLT0fNZQ5iI3
+IZ41anI0HPUB74IXennPfX2
+R1
+R0
+w1795579247
+8C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic_tb.v
+FC:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic_tb.v
+L0 4
+R2
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic_tb.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2|C:/Users/Aryan Anarkat/Downloads/Digital_project_final/Digitalproject_2/Systolic_tb.v|
+!i113 1
+R3
+R7
+R4

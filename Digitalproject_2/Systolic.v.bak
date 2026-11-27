@@ -1,0 +1,40 @@
+`timescale 1ns/1ps
+module systolic_array_4x4 #(parameter W = 8, parameter A = 32)
+(
+    input  wire            clk,
+    input  wire            reset,
+    input  wire [4*W-1:0]  a_in,    // {row3, row2, row1, row0} left inputs
+    input  wire [4*W-1:0]  b_in,    // {col3, col2, col1, col0} top inputs
+    output wire [16*A-1:0] c_flat   // C[i][j] at [(i*4+j)*A +: A]
+);
+    // a_w[i][j]: A operand entering PE(i,j); column 4 is an unused tail
+    // b_w[i][j]: B operand entering PE(i,j); row 4 is an unused tail
+    wire signed [W-1:0] a_w [0:3][0:4];
+    wire signed [W-1:0] b_w [0:4][0:3];
+
+    genvar i, j;
+    generate
+        // connect the external inputs to the left and top edges
+        for (i = 0; i < 4; i = i + 1) begin : ROW_IN
+            assign a_w[i][0] = a_in[i*W +: W];
+        end
+        for (j = 0; j < 4; j = j + 1) begin : COL_IN
+            assign b_w[0][j] = b_in[j*W +: W];
+        end
+
+        // create the 16 PEs
+        for (i = 0; i < 4; i = i + 1) begin : R
+            for (j = 0; j < 4; j = j + 1) begin : C
+                PE #(.W(W), .A(A)) pe_inst (
+                    .clk  (clk),
+                    .reset(reset),
+                    .ain  (a_w[i][j]),      // from the left 
+                    .bin  (b_w[i][j]),      // from the above
+                    .aout (a_w[i][j+1]),    // to the right 
+                    .bout (b_w[i+1][j]),    // to the below
+                    .cout (c_flat[(i*4+j)*A +: A])
+                );
+            end
+        end
+    endgenerate
+endmodule

@@ -1,0 +1,22 @@
+# Vivado / simulator output
+*.jou
+*.log
+*.vcd
+*.wdb
+*.sim/
+*.cache/
+*.runs/
+*.hw/
+*.ip_user_files/
+xsim.dir/
+.Xil/
+
+# Python
+__pycache__/
+*.pyc
+tfenv/
+
+# LaTeX build files
+*.aux
+*.toc
+*.out

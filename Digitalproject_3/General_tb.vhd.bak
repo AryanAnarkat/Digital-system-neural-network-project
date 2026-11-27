@@ -1,0 +1,94 @@
+`timescale 1ns/1ps
+module tb_systolic;
+    parameter M = 4;        // rows of A and of the array
+    parameter K = 4;        // inner dimension (any value)
+    parameter N = 4;        // columns of B and of the array
+    parameter W = 8, A = 32;
+
+    reg clk = 0, reset = 1;
+    reg  [M*W-1:0]   a_in;
+    reg  [N*W-1:0]   b_in;
+    wire [M*N*A-1:0] c_flat;
+
+    systolic_array #(M, N, W, A) dut (.clk(clk), .reset(reset),
+                                      .a_in(a_in), .b_in(b_in), .c_flat(c_flat));
+    always #5 clk = ~clk;
+
+    reg signed [W-1:0] Am   [0:M-1][0:K-1];
+    reg signed [W-1:0] Bm   [0:K-1][0:N-1];
+    reg signed [A-1:0] Cexp [0:M-1][0:N-1];
+    integer i, j, k, t, cycles;
+    reg done;
+
+    // row r receives A[r][t-r] when 0 <= t-r < K, else 0
+    function signed [W-1:0] a_val(input integer r, input integer tt);
+        begin
+            if (tt-r >= 0 && tt-r < K) a_val = Am[r][tt-r]; else a_val = 0;
+        end
+    endfunction
+    // column c receives B[t-c][c] when 0 <= t-c < K, else 0
+    function signed [W-1:0] b_val(input integer c, input integer tt);
+        begin
+            if (tt-c >= 0 && tt-c < K) b_val = Bm[tt-c][c]; else b_val = 0;
+        end
+    endfunction
+
+    function all_match(input dummy);
+        integer p, q;
+        begin
+            all_match = 1;
+            for (p = 0; p < M; p = p + 1)
+                for (q = 0; q < N; q = q + 1)
+                    if ($signed(c_flat[(p*N+q)*A +: A]) !== Cexp[p][q])
+                        all_match = 0;
+        end
+    endfunction
+
+    initial begin
+        $dumpfile("systolic.vcd");
+        $dumpvars(0, tb_systolic);
+
+        // fill with non-zero, mixed-sign values (replace with your own data)
+        for (i = 0; i < M; i = i + 1)
+            for (k = 0; k < K; k = k + 1)
+                Am[i][k] = (i*K + k) % 13 - 6 + 7*(k == i);
+        for (k = 0; k < K; k = k + 1)
+            for (j = 0; j < N; j = j + 1)
+                Bm[k][j] = (k*N + j) % 11 - 5 + 3*(j == k%N);
+
+        // expected product
+        for (i = 0; i < M; i = i + 1)
+            for (j = 0; j < N; j = j + 1) begin
+                Cexp[i][j] = 0;
+                for (k = 0; k < K; k = k + 1)
+                    Cexp[i][j] = Cexp[i][j] + Am[i][k] * Bm[k][j];
+            end
+
+        a_in = 0; b_in = 0; done = 0; cycles = 0;
+        repeat (2) @(negedge clk);
+        reset = 0;
+
+        for (t = 0; t < K + M + N + 6; t = t + 1) begin
+            for (i = 0; i < M; i = i + 1) a_in[i*W +: W] = a_val(i, t);
+            for (j = 0; j < N; j = j + 1) b_in[j*W +: W] = b_val(j, t);
+            @(posedge clk); #1;
+            if (!done && all_match(0)) begin
+                done = 1;
+                cycles = t + 1;
+            end
+        end
+
+        $display("M=%0d K=%0d N=%0d", M, K, N);
+        for (i = 0; i < M; i = i + 1) begin
+            for (j = 0; j < N; j = j + 1)
+                $write("%0d ", $signed(c_flat[(i*N+j)*A +: A]));
+            $write("\n");
+        end
+        if (done)
+            $display("PASS: correct after %0d cycles (expected K+M+N-2 = %0d)",
+                     cycles, K+M+N-2);
+        else
+            $display("FAIL");
+        $finish;
+    end
+endmodule

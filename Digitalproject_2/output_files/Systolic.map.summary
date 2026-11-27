@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Wed Nov 25 09:42:45 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : Systolic
+Top-level Entity Name : Systolic
+Family : MAX 10
+Total logic elements : 704
+    Total combinational functions : 704
+    Dedicated logic registers : 704
+Total registers : 704
+Total pins : 578
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 16
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0
